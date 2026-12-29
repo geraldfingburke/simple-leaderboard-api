@@ -13,6 +13,8 @@ The base URL for the API is `https://geraldburke.com/apis/simple-leaderboard-api
 
 To make a call, you must specify an action. There are three of these.
 
+Both `topScores` and `userScores` return a JSON array ordered by score, highest first. If no scores match, you get `[]`. Invalid parameters return the plain text `Invalid params`.
+
 ### newScore
 This will look like `https://geraldburke.com/apis/simple-leaderboard-api/?action=newScore`
 
@@ -30,6 +32,8 @@ A complete request to add a new score should look something like this
 
 Verbose, isn't it? I promised a simple api, not a short one.
 
+The response is plain text. You'll get `Success` when the score is saved, `Invalid GameID` for an unknown game, or `Invalid Params` for missing or malformed parameters.
+
 ### topScores
 This will look like `https://geraldburke.com/apis/simple-leaderboard-api/?action=topScores`
 
@@ -44,6 +48,16 @@ A complete request to get top scores should look like this
 
 `https://geraldburke.com/apis/simple-leaderboard-api/?action=topScores&gameID=1&count=10`
 
+Each entry has a `userName` and a numeric `score`.
+
+```json
+[
+  {"userName": "geraldfingburke", "score": 1000},
+  {"userName": "alex", "score": 950},
+  {"userName": "geraldfingburke", "score": 800}
+]
+```
+
 Remember, you can leave off the count. As a matter of fact, since the default is 10, there is virtually no difference between that call and a call without the count parameter.
 
 ### userScores
@@ -57,7 +71,16 @@ This endpoint brings us back to three parameters (still one optional!)
 2)`userName` - The name of the user you want to get scores for
 3)`count` - The number of scores to pull. If you leave this off, you'll just get ten. If there are fewer records than the count, you'll get what you have.
 
-`https://geraldburke.com/apis/simple-leaderboard-api/?action=topScores&gameID=1&userName=geraldfingburke&count=10`
+`https://geraldburke.com/apis/simple-leaderboard-api/?action=userScores&gameID=1&userName=geraldfingburke&count=10`
+
+Each score uses the player's name as the JSON key.
+
+```json
+[
+  {"geraldfingburke": 1000},
+  {"geraldfingburke": 800}
+]
+```
 
 Remember, you can leave off the count. As a matter of fact, since the default is 10, there is virtually no difference between that call and a call without the count parameter.
 
